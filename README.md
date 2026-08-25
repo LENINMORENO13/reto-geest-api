@@ -10,6 +10,7 @@ Justificación: Se eligió Render (Node.js) y Supabase (PostgreSQL) para separar
 
 🛠️ 2. Ejecución Local y Testing
 
+```bash
 # 1. Instalar dependencias y configurar variables
 npm install
 cp .env.example .env
@@ -21,6 +22,7 @@ npm run dev
 
 # 3. Ejecutar suite de pruebas de integración (Vitest + Supertest)
 npm test
+```
 
 ✨ 3. Funcionalidad Extra: Asistente IA (Productividad)
 
