@@ -8,6 +8,14 @@ const app: Application = express();
 // Middlewares base
 app.use(express.json());
 
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'online',
+    message: 'Geest Challenge API is running',
+    version: '1.0.0'
+  });
+});
+
 app.use("/users", userRoutes);
 app.use('/tasks', taskRoutes);
 
