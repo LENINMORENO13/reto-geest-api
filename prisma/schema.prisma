@@ -1,0 +1,75 @@
+  generator client {
+    provider = "prisma-client-js"
+  }
+
+  datasource db {
+    provider  = "postgresql"
+  }
+
+  enum TaskStatus {
+    open
+    archived
+  }
+
+  model User {
+    id        Int              @id @default(autoincrement())
+    name      String
+    lastName  String
+    email     String           @unique
+    createdAt DateTime         @default(now())
+    tasks     TaskAssignment[]
+
+    @@map("users")
+  }
+
+  model Task {
+    id            Int                   @id @default(autoincrement())
+    title         String
+    description   String?
+    status        TaskStatus            @default(open)
+    archivedAt    DateTime?
+    createdAt     DateTime              @default(now())
+    assignments   TaskAssignment[]
+    notifications NotificationAttempt[]
+
+    @@map("tasks")
+  }
+
+  model TaskAssignment {
+    id          Int       @id @default(autoincrement())
+    taskId      Int
+    userId      Int
+    completed   Boolean   @default(false)
+    completedAt DateTime?
+
+    task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@unique([taskId, userId])
+    @@map("task_assignments")
+  }
+
+  model NotificationAttempt {
+    id            Int      @id @default(autoincrement())
+    taskId        Int
+    attemptNumber Int
+    httpStatus    Int?
+    createdAt     DateTime @default(now())
+
+    task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+    @@map("notification_attempts")
+  }
+
+  model IdempotencyRecord {
+    id              Int      @id @default(autoincrement())
+    key             String   @unique
+    requestPath     String
+    requestBodyHash String
+    statusCode      Int
+    responseBody    Json
+    createdAt       DateTime @default(now())
+
+    @@map("idempotency_records")
+  }
+
