@@ -18,7 +18,7 @@ export const createUser = async (data: CreateUserInput) => {
 
   try {
     return await prisma.user.create({ data });
-  } catch (error) {
+  } catch (error: any) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2002"

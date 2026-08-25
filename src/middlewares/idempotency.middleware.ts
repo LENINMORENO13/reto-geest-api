@@ -40,7 +40,7 @@ export const idempotencyMiddleware = async (
             responseBody: body as Prisma.InputJsonValue,
           },
         })
-        .catch((error) => {
+        .catch((error: any) => {
           console.error(
             `No se pudo guardar el registro de idempotencia para la key '${key}':`,
             error
