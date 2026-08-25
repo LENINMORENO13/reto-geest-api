@@ -9,6 +9,7 @@ import {
 } from "../schemas/task.schema.js";
 import * as taskService from "../services/task.service.js";
 import * as notificationService from "../services/notification.service.js";
+import { generateTaskPlan } from "../services/ai.service.js";
 
 const formatIssues = (issues: { path: PropertyKey[]; message: string }[]) =>
   issues
@@ -186,6 +187,36 @@ export const getTaskNotifications = async (
     );
 
     return res.status(200).json(notifications);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getTaskAiPlan = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const params = idTaskParamsSchema.safeParse(req.params);
+
+    if (!params.success) {
+      throw new AppError(
+        400,
+        "VALIDATION_ERROR",
+        formatIssues(params.error.issues),
+      );
+    }
+
+    const task = await taskService.getTaskById(params.data.idTask);
+
+    const plan = await generateTaskPlan(task.title, task.description ?? null);
+
+    return res.status(200).json({
+      taskId: task.id,
+      title: task.title,
+      plan,
+    });
   } catch (error) {
     next(error);
   }

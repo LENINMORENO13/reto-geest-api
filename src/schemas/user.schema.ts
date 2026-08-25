@@ -8,4 +8,10 @@ export const createUserSchema = z
   })
   .strict();
 
+export const idUserParamsSchema = z
+  .object({
+    idUser: z.coerce.number().int().positive('idUser inválido'),
+  })
+  .strict();
+
 export type CreateUserInput = z.infer<typeof createUserSchema>;

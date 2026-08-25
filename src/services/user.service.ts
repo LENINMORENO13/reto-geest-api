@@ -34,5 +34,19 @@ export const createUser = async (data: CreateUserInput) => {
 };
 
 export const getUsers = async () => {
-  return prisma.user.findMany();
+  return prisma.user.findMany({
+    include: {
+      tasks: {
+        where: { completed: false },
+        include: { task: true },
+      },
+    },
+  });
+};
+
+export const getUserTasks = async (userId: number) => {
+  return prisma.taskAssignment.findMany({
+    where: { userId },
+    include: { task: true },
+  });
 };
