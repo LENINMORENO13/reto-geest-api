@@ -1,5 +1,3 @@
-Claro. Te lo dejo ordenado, corregido y con Markdown válido, listo para copiar como README.md:
-
 # 🚀 Geest Challenge - Task Management API
 
 API RESTful desarrollada en **Node.js, TypeScript, Express, Prisma ORM y PostgreSQL**. La arquitectura está enfocada en resolver problemas de **concurrencia, idempotencia y resiliencia en notificaciones**.
