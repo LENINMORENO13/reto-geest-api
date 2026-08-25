@@ -80,7 +80,7 @@ export const getTaskById = async (taskId: number) => {
 };
 
 export const completeTask = async (taskId: number, userId: number) => {
-  return prisma.$transaction(async (tx) => {
+  return prisma.$transaction(async (tx: any) => {
     const rows = await tx.$queryRaw<
       { id: number; status: string; title: string }[]
     >`SELECT * FROM "tasks" WHERE id = ${taskId} FOR UPDATE`;
